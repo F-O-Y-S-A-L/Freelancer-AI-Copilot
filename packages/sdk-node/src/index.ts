@@ -1,6 +1,6 @@
-export { GhostRequest } from './client';
-export { DEFAULT_ENDPOINT, INGEST_PATH, resolveIngestUrl } from './config';
-export { GhostRequestConfigError } from './utils/validation';
+export { GhostRequest } from './client.js';
+export { DEFAULT_ENDPOINT, INGEST_PATH, resolveIngestUrl } from './config.js';
+export { GhostRequestConfigError } from './utils/validation.js';
 export {
   ghostExpressMiddleware,
   ghostExpressErrorMiddleware,
