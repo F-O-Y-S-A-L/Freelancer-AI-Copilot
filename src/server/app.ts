@@ -1,5 +1,6 @@
-import express, { Request, Response, NextFunction } from "express";
+import { Request, Response, NextFunction } from "express";
 import cors from "cors";
+import express from 'express';
 import {
   securityHeadersMiddleware,
   noSqlSanitizerMiddleware,
