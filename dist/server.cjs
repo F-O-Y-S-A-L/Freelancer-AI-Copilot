@@ -184,7 +184,7 @@ if (nodeEnv === "production") {
   jwtSecret = jwtSecret || DEV_INSECURE_JWT_SECRET;
 }
 var ENV = {
-  PORT: parseInt(process.env.PORT || "3000", 10),
+  PORT: parseInt(process.env.PORT || "3002", 10),
   NODE_ENV: nodeEnv,
   MONGODB_URI: mongodbUri || "mongodb://127.0.0.1:27017/freelancer_copilot",
   JWT_SECRET: jwtSecret,
@@ -1654,7 +1654,7 @@ async function forgotPassword(req, res, next) {
     if (!isUsingMemoryDB()) {
       await user.save();
     }
-    const host = req.get("host") || "localhost:3000";
+    const host = req.get("host") || "localhost:3002";
     const protocol = req.protocol === "https" || req.get("x-forwarded-proto") === "https" ? "https" : "http";
     const baseUrl = process.env.APP_URL || `${protocol}://${host}`;
     const resetUrl = `${baseUrl}/reset-password?token=${rawToken}&email=${encodeURIComponent(user.email)}`;
@@ -6629,6 +6629,7 @@ function errorHandler(err, req, res, _next) {
 }
 
 // src/server/app.ts
+var import_node = require("@ghost-request/node");
 function simpleCookieParser(req, _res, next) {
   const cookieHeader = req.headers.cookie;
   req.cookies = {};
@@ -6649,10 +6650,26 @@ function simpleCookieParser(req, _res, next) {
   }
   next();
 }
+var ghost = new import_node.GhostRequest({
+  apiKey: process.env.GHOST_REQUEST_API_KEY,
+  endpoint: process.env.GHOST_REQUEST_ENDPOINT,
+  serviceName: "freelancer-ai-copilot",
+  environment: ENV.NODE_ENV,
+  enabled: true,
+  sampleRate: 1,
+  flushInterval: 3002,
+  debug: true
+});
 function createApp() {
   const app = (0, import_express9.default)();
   app.use(securityHeadersMiddleware);
   app.use(requestLoggerMiddleware);
+  app.use(
+    (0, import_node.ghostExpressMiddleware)(ghost, {
+      setResponseTraceHeader: true,
+      captureHeaders: false
+    })
+  );
   app.use(
     (0, import_cors.default)({
       origin: true,
@@ -6695,6 +6712,7 @@ function createApp() {
   app.use("/api/inquiries", inquiryRoutes_default);
   app.use("/api/analytics", analyticsRoutes_default);
   app.use("/api/usage", usageRoutes_default);
+  app.use((0, import_node.ghostExpressErrorMiddleware)(ghost));
   app.use(errorHandler);
   return app;
 }
@@ -6703,7 +6721,7 @@ function createApp() {
 async function startServer() {
   await connectDB();
   const app = createApp();
-  const PORT = 3e3;
+  const PORT = 3002;
   if (ENV.NODE_ENV !== "production") {
     const vite = await (0, import_vite.createServer)({
       server: { middlewareMode: true },

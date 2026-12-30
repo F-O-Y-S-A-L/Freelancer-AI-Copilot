@@ -53,7 +53,7 @@ if (nodeEnv === "production") {
 }
 
 export const ENV = {
-  PORT: parseInt(process.env.PORT || "3000", 10),
+  PORT: parseInt(process.env.PORT || "3002", 10),
   NODE_ENV: nodeEnv,
   MONGODB_URI: mongodbUri || "mongodb://127.0.0.1:27017/freelancer_copilot",
   JWT_SECRET: jwtSecret,

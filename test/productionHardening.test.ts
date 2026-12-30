@@ -37,7 +37,7 @@ async function runTests() {
   assert(validUrl.isValid, 'Allow valid public HTTPS URLs (stripe.com)');
 
   // Localhost blocked
-  const localRes = validateSafeUrl('http://localhost:3000');
+  const localRes = validateSafeUrl('http://localhost:3002');
   assert(!localRes.isValid, 'Block localhost target URLs');
 
   const ip127 = validateSafeUrl('http://127.0.0.1/admin');

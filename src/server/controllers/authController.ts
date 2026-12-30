@@ -963,7 +963,7 @@ export async function forgotPassword(
       await user.save();
     }
 
-    const host = req.get("host") || "localhost:3000";
+    const host = req.get("host") || "localhost:3002";
     const protocol =
       req.protocol === "https" || req.get("x-forwarded-proto") === "https"
         ? "https"
