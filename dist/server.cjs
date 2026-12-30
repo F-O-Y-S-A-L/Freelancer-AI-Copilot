@@ -145,8 +145,8 @@ var import_path = __toESM(require("path"), 1);
 var import_vite = require("vite");
 
 // src/server/app.ts
-var import_express9 = __toESM(require("express"), 1);
 var import_cors = __toESM(require("cors"), 1);
+var import_express9 = __toESM(require("express"), 1);
 
 // src/server/config/env.ts
 var import_dotenv = __toESM(require("dotenv"), 1);
