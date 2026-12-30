@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import type { TraceContextManager } from './context';
+import type { TraceContextManager } from './context.js';
 import type {
   CaptureErrorOptions,
   ResolvedGhostRequestConfig,
@@ -10,13 +10,13 @@ import type {
   TelemetryResponseInfo,
   TelemetryStatus,
   TraceOptions,
-} from './types';
+} from './types.js';
 import {
   redactText,
   sanitizeUrl,
   type RedactionRules,
-} from './utils/redaction';
-import { safeSerializeMetadata } from './utils/serialization';
+} from './utils/redaction.js';
+import { safeSerializeMetadata } from './utils/serialization.js';
 
 export function generateId(prefix: string, byteLength = 12): string {
   return `${prefix}_${randomBytes(byteLength).toString('hex')}`;

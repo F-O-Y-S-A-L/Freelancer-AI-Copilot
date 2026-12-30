@@ -1,4 +1,4 @@
-import type { GhostRequestConfig } from '../types';
+import type { GhostRequestConfig } from '../types.js';
 
 export class GhostRequestConfigError extends Error {
   constructor(message: string) {

@@ -1,7 +1,7 @@
-import { resolveConfig } from './config';
-import { TraceContextManager } from './context';
-import { Tracer } from './tracer';
-import { HttpTransport } from './transport';
+import { resolveConfig } from './config.js';
+import { TraceContextManager } from './context.js';
+import { Tracer } from './tracer.js';
+import { HttpTransport } from './transport.js';
 import type {
   CaptureErrorOptions,
   GhostRequestConfig,
@@ -14,8 +14,8 @@ import type {
   TraceContext,
   TraceOptions,
   TransportStats,
-} from './types';
-import { buildRedactionRules, type RedactionRules } from './utils/redaction';
+} from './types.js';
+import { buildRedactionRules, type RedactionRules } from './utils/redaction.js';
 
 export class GhostRequest {
   private readonly config: ResolvedGhostRequestConfig;

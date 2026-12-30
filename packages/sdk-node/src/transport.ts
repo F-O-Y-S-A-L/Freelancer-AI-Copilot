@@ -2,7 +2,7 @@ import type {
   ResolvedGhostRequestConfig,
   TelemetryEvent,
   TransportStats,
-} from './types';
+} from './types.js';
 
 const PERMANENT_ERROR_STATUSES = new Set([400, 401, 403, 404, 413, 422]);
 const MAX_RETRY_DELAY_MS = 15_000;

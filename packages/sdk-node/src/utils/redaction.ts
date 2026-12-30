@@ -1,4 +1,4 @@
-import type { RedactionConfig } from "../types";
+import type { RedactionConfig } from "../types.js";
 
 const DEFAULT_SENSITIVE_KEYS = [
   "authorization",

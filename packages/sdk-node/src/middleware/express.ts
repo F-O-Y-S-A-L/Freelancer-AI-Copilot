@@ -1,10 +1,10 @@
-import type { GhostRequest } from '../client';
+import type { GhostRequest } from '../client.js';
 import {
   generateId,
   outcomeFromStatusCode,
-} from '../tracer';
-import { redactHeaders, sanitizeUrl } from '../utils/redaction';
-import { serializeBodyPreview } from '../utils/serialization';
+} from '../tracer.js';
+import { redactHeaders, sanitizeUrl } from '../utils/redaction.js';
+import { serializeBodyPreview } from '../utils/serialization.js';
 
 export interface ExpressLikeRequest {
   method?: string;

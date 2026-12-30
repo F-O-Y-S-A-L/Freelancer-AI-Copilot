@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import type { TraceContext } from './types';
+import type { TraceContext } from './types.js';
 
 export class TraceContextManager {
   private readonly storage = new AsyncLocalStorage<TraceContext>();

@@ -8,7 +8,7 @@ export {
   type ExpressLikeResponse,
   type ExpressNextFunction,
   type ExpressMiddlewareOptions,
-} from './middleware/express';
+} from './middleware/express.js';
 export {
   createGhostNestMiddleware,
   GhostRequestNestInterceptor,
@@ -19,7 +19,7 @@ export {
   type NestCallHandlerLike,
   type NestObservableLike,
   type NestInterceptorOptions,
-} from './integrations/nestjs';
+} from './integrations/nestjs.js';
 export type {
   TelemetrySchemaVersion,
   TelemetryEventType,
@@ -36,4 +36,4 @@ export type {
   RedactionConfig,
   GhostRequestConfig,
   TransportStats,
-} from './types';
+} from './types.js';

@@ -1,14 +1,14 @@
-import type { GhostRequest } from "../client";
+import type { GhostRequest } from "../client.js";
 import {
   ghostExpressMiddleware,
   type ExpressLikeRequest,
   type ExpressLikeResponse,
   type ExpressMiddlewareOptions,
   type ExpressNextFunction,
-} from "../middleware/express";
-import { generateId, outcomeFromStatusCode } from "../tracer";
-import { sanitizeUrl } from "../utils/redaction";
-import { serializeBodyPreview } from "../utils/serialization";
+} from "../middleware/express.js";
+import { generateId, outcomeFromStatusCode } from "../tracer.js";
+import { sanitizeUrl } from "../utils/redaction.js";
+import { serializeBodyPreview } from "../utils/serialization.js";
 
 export interface NestLikeMiddleware {
   use(

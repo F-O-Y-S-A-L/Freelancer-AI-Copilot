@@ -2,7 +2,7 @@ import {
   isSensitiveKey,
   redactText,
   type RedactionRules,
-} from './redaction';
+} from './redaction.js';
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
