@@ -1,14 +1,18 @@
+
 import { Request, Response, NextFunction } from "express";
 import cors from "cors";
-import express from 'express';
+import express from "express";
+
 import {
   securityHeadersMiddleware,
   noSqlSanitizerMiddleware,
 } from "./middleware/security.js";
+
 import { requestLoggerMiddleware } from "./utils/logger.js";
 import { apiGeneralRateLimiter } from "./middleware/rateLimiter.js";
 import { getDbStatus } from "./config/db.js";
 import { ENV } from "./config/env.js";
+
 import authRoutes from "./routes/authRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import inquiryRoutes from "./routes/inquiryRoutes.js";
@@ -17,7 +21,14 @@ import usageRoutes from "./routes/usageRoutes.js";
 import templateRoutes from "./routes/templateRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import followUpRoutes from "./routes/followUpRoutes.js";
+
 import { errorHandler } from "./middleware/error.js";
+
+import {
+  ghostExpressErrorMiddleware,
+  ghostExpressMiddleware,
+  GhostRequest,
+} from "@ghost-request/node";
 
 // Lightweight zero-dependency cookie parser
 function simpleCookieParser(
@@ -27,13 +38,17 @@ function simpleCookieParser(
 ): void {
   const cookieHeader = req.headers.cookie;
   (req as any).cookies = {};
+
   if (cookieHeader) {
     const pairs = cookieHeader.split(";");
+
     for (const pair of pairs) {
       const idx = pair.indexOf("=");
+
       if (idx > 0) {
         const key = pair.substring(0, idx).trim();
         const val = pair.substring(idx + 1).trim();
+
         try {
           (req as any).cookies[key] = decodeURIComponent(val);
         } catch {
@@ -42,19 +57,15 @@ function simpleCookieParser(
       }
     }
   }
+
   next();
 }
 
-import {
-  ghostExpressErrorMiddleware,
-  ghostExpressMiddleware,
-  GhostRequest,
-} from "@ghost-request/node";
-
+// GhostRequest SDK
 export const ghost = new GhostRequest({
   apiKey: process.env.GHOST_REQUEST_API_KEY!,
   endpoint: process.env.GHOST_REQUEST_ENDPOINT,
-  serviceName: "freelancer-ai-copilot",
+  serviceName: "fiverr-ai-assistant-be1a",
   environment: ENV.NODE_ENV,
   enabled: true,
   sampleRate: 1,
@@ -68,6 +79,7 @@ export function createApp() {
   // Security & Observability Middlewares
   app.use(securityHeadersMiddleware);
   app.use(requestLoggerMiddleware);
+
   app.use(
     ghostExpressMiddleware(ghost, {
       setResponseTraceHeader: true,
@@ -78,14 +90,18 @@ export function createApp() {
   // CORS configuration
   app.use(
     cors({
-      origin: true, // Echo origin or specify domain
+      origin: true,
       credentials: true,
       methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+      allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+        "X-Requested-With",
+      ],
     }),
   );
 
-  // Body parsers with payload limits to prevent DOS
+  // Body parsers
   app.use(express.json({ limit: "10mb" }));
   app.use(express.urlencoded({ limit: "10mb", extended: true }));
   app.use(simpleCookieParser);
@@ -93,9 +109,10 @@ export function createApp() {
   // NoSQL injection defense
   app.use(noSqlSanitizerMiddleware);
 
-  // Health and Readiness Check APIs
+  // Health Check
   app.get("/api/health", (_req: Request, res: Response) => {
     const dbStatus = getDbStatus();
+
     res.json({
       status: "healthy",
       service: "Freelancer AI Copilot Backend",
@@ -107,16 +124,49 @@ export function createApp() {
     });
   });
 
+  // Readiness Check
   app.get("/api/ready", (_req: Request, res: Response) => {
     const dbStatus = getDbStatus();
+
     if (dbStatus.connected) {
-      res.json({ status: "ready", database: dbStatus });
+      res.json({
+        status: "ready",
+        database: dbStatus,
+      });
     } else {
-      res.status(503).json({ status: "not_ready", database: dbStatus });
+      res.status(503).json({
+        status: "not_ready",
+        database: dbStatus,
+      });
     }
   });
 
-  // Global rate limiter for API routes
+  // GhostRequest Integration Test
+  app.get("/api/ghost-test", async (_req: Request, res: Response) => {
+    try {
+      const result = await ghost.trace(
+        "ghost.integration.test",
+        async () => ({
+          message: "GhostRequest integration working",
+          timestamp: new Date().toISOString(),
+        }),
+        { eventType: "db.query" },
+      );
+
+      res.json({
+        success: true,
+        service: "fiverr-ai-assistant-be1a",
+        result,
+      });
+    } catch {
+      res.status(500).json({
+        success: false,
+        error: "GhostRequest trace test failed",
+      });
+    }
+  });
+
+  // Global rate limiter
   app.use("/api", apiGeneralRateLimiter);
 
   // API Routes
@@ -125,9 +175,10 @@ export function createApp() {
   app.use("/api/templates", templateRoutes);
   app.use("/api/notifications", notificationRoutes);
   app.use("/api/followups", followUpRoutes);
-  app.use("/api/inquiries", inquiryRoutes);
   app.use("/api/analytics", analyticsRoutes);
   app.use("/api/usage", usageRoutes);
+
+  // Error Handling
   app.use(ghostExpressErrorMiddleware(ghost));
   app.use(errorHandler);
 
