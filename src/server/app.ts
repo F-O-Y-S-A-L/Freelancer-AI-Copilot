@@ -1,4 +1,3 @@
-
 import { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import express from "express";
@@ -93,11 +92,7 @@ export function createApp() {
       origin: true,
       credentials: true,
       methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      allowedHeaders: [
-        "Content-Type",
-        "Authorization",
-        "X-Requested-With",
-      ],
+      allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
     }),
   );
 
@@ -146,19 +141,22 @@ export function createApp() {
     try {
       const result = await ghost.trace(
         "ghost.integration.test",
-        async () => ({
-          message: "GhostRequest integration working",
-          timestamp: new Date().toISOString(),
-        }),
+        async () => ({ ok: true }),
         { eventType: "db.query" },
       );
+
+      // Force telemetry delivery before the response completes
+      await ghost.flush();
 
       res.json({
         success: true,
         service: "fiverr-ai-assistant-be1a",
         result,
+        stats: ghost.getStats(),
       });
-    } catch {
+    } catch (error) {
+      console.error("GhostRequest test failed:", error);
+
       res.status(500).json({
         success: false,
         error: "GhostRequest trace test failed",
